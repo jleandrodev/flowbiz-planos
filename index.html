@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowbiz — Planos (preview da primeira dobra)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --tarja-todos:#f3eb87;
+    --tarja-ecom:#ffaf6e;
+    --tarja-iniciantes:#2ecad2;
+    --tarja-text:#333;
+
+    --plano-bg:#E1F4F2;
+    --plano-name:#287a8c;
+    --plano-support:#333;
+
+    --check-bg:#fff;
+    --check-color:#2ecad2;
+    --check-text:#000;
+    --check-divider:#c0c8ca;
+
+    --btn-top-bg:#0d5064;
+    --btn-top-text:#fff;
+    --btn-bottom-bg:#ddf0f4;
+    --btn-bottom-text:#0d5064;
+
+    --card-border:#c0c8ca;
+    --check-divider-soft:#e6eaec;
+
+    --page-bg:#f3fafb;
+    --hero-bg:#daf1f5;
+    --accent:#2ecad2;
+    --teal-dark:#0d5064;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Fira Sans", system-ui, sans-serif;
+    background:var(--page-bg);
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* topo simulado (header) */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 60px;border-bottom:1px solid #eef3f4;
+  }
+  .topbar .logo{
+    font-weight:800;color:var(--teal-dark);font-size:22px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .topbar .logo svg{width:26px;height:26px}
+  .topbar nav{display:flex;gap:28px;font-size:14px;color:#333}
+  .topbar nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+  .topbar nav a::after{content:"\\25BE";font-size:10px;opacity:.7}
+  .topbar nav a.no-caret::after{content:""}
+  .topbar .ctas{display:flex;gap:10px}
+  .topbar .ctas a{
+    font-size:13px;padding:8px 14px;border-radius:999px;text-decoration:none;
+    border:1px solid var(--accent);color:var(--teal-dark);font-weight:600;
+  }
+  .topbar .ctas a.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* hero / cabeçalho da seção */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg, var(--hero-bg) 0%, var(--hero-bg) 78%, #fff 100%);
+    padding:48px 24px 16px;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;text-align:center;position:relative;z-index:2}
+  .hero .eyebrow{
+    color:var(--teal-dark);font-weight:600;font-size:14px;letter-spacing:.2px;margin:0 0 6px;
+  }
+  .hero h1{
+    margin:0;font-weight:700;color:#0a3b48;
+    font-size:34px;line-height:1.2;
+  }
+  /* ondinhas decorativas laterais */
+  .hero::before, .hero::after{
+    content:"";position:absolute;top:0;bottom:0;width:180px;pointer-events:none;
+    background-repeat:no-repeat;background-size:contain;background-position:center;opacity:.55;
+  }
+  .hero::before{
+    left:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220'><g fill='none' stroke='%232ecad2' stroke-width='2'><path d='M0 40 Q60 10 120 40 T240 40'/><path d='M0 80 Q60 50 120 80 T240 80'/><path d='M0 120 Q60 90 120 120 T240 120'/></g><g fill='%232ecad2' opacity='.7'><circle cx='30' cy='60' r='3'/><circle cx='80' cy='100' r='2.5'/><circle cx='50' cy='150' r='3'/></g></svg>");
+  }
+  .hero::after{
+    right:0;transform:scaleX(-1);
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 220'><g fill='none' stroke='%232ecad2' stroke-width='2'><path d='M0 40 Q60 10 120 40 T240 40'/><path d='M0 80 Q60 50 120 80 T240 80'/><path d='M0 120 Q60 90 120 120 T240 120'/></g><g fill='%232ecad2' opacity='.7'><circle cx='30' cy='60' r='3'/><circle cx='80' cy='100' r='2.5'/><circle cx='50' cy='150' r='3'/></g></svg>");
+  }
+
+  /* grid de planos — alinhado com o container da LP em produção */
+  .plans-wrap{
+    max-width:1280px;margin:0 auto;padding:40px 30px 80px;
+  }
+  .plans{
+    display:grid;grid-template-columns:repeat(4, 1fr);gap:24px;
+  }
+  @media (max-width:1024px){ .plans{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .plans{grid-template-columns:1fr} }
+
+  .card{
+    background:#fff;border:1px solid var(--card-border);border-radius:14px;
+    overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .card .tarja{
+    text-align:center;font-weight:600;font-size:13px;color:var(--tarja-text);
+    padding:10px 12px;
+  }
+  .card[data-segment="todos"] .tarja{background:var(--tarja-todos)}
+  .card[data-segment="ecom"] .tarja{background:var(--tarja-ecom)}
+  .card[data-segment="iniciantes"] .tarja{background:var(--tarja-iniciantes)}
+
+  .plano-box{
+    background:var(--plano-bg);
+    padding:0 0 24px;
+    text-align:center;
+    overflow:hidden;
+  }
+  /* a imagem traz 6px de transparência no topo/base e 4px nas laterais
+     (cantos arredondados embutidos no PNG). Fazemos a img sangrar para
+     além da caixa para que essas bordas sejam clippadas pelo border-radius
+     da .card (overflow:hidden) e não apareçam como uma "moldura". */
+  .illustration{
+    display:block;
+    width:calc(100% + 12px);
+    max-width:none;
+    margin:-7px -6px -6px;
+  }
+
+  .plano-name{
+    font-weight:700;color:var(--plano-name);font-size:28px;line-height:1;margin:0 0 10px;
+  }
+  .plano-desc{
+    font-weight:400;color:var(--plano-support);font-size:13px;line-height:1.45;
+    margin:0 auto;max-width:240px;padding:0 12px;
+  }
+  .plano-desc b{font-weight:800}
+
+  .checks{
+    background:var(--check-bg);
+    padding:6px 18px 18px;
+    flex:1;
+  }
+  .checks ul{list-style:none;margin:0;padding:0}
+  .checks li{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:12px 0;font-size:12.5px;line-height:1.4;color:var(--check-text);
+    border-bottom:1px solid var(--check-divider-soft);
+  }
+  .checks li:last-child{border-bottom:none}
+  .checks li .ck{
+    flex:0 0 18px;width:18px;height:18px;border-radius:50%;
+    background:var(--check-color);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .checks li .ck svg{width:11px;height:11px}
+
+  .actions{padding:0 18px 20px;display:flex;flex-direction:column;gap:8px;background:#fff}
+  .btn{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;border:none;cursor:pointer;text-decoration:none;
+    border-radius:8px;font-family:inherit;font-size:13px;
+    padding:12px 14px;
+  }
+  .btn-top{background:var(--btn-top-bg);color:var(--btn-top-text);font-weight:800;letter-spacing:.2px}
+  .btn-bottom{background:var(--btn-bottom-bg);color:var(--btn-bottom-text);font-weight:400;gap:6px}
+  .btn-bottom b{font-weight:800}
+  .btn-bottom .chev{display:inline-block;margin-left:4px;font-size:10px;transform:translateY(1px)}
+
+  /* aviso de preview */
+  .preview-note{
+    max-width:1180px;margin:0 auto;padding:8px 24px 0;
+    font-size:12px;color:#7a8a8e;
+  }
+</style>
+</head>
+<body>
+
+<!-- topbar simulada apenas para enquadrar visualmente -->
+<header class="topbar">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c4-8 12-8 16 0"/><path d="M4 10c4-8 12-8 16 0"/></svg>
+    flowbiz
+  </div>
+  <nav>
+    <a href="#">Soluções</a>
+    <a href="#">Metodologia</a>
+    <a href="#">Conteúdos</a>
+    <a href="#" class="no-caret">Planos</a>
+    <a href="#">Seja um parceiro</a>
+  </nav>
+  <div class="ctas">
+    <a class="primary" href="#">Diagnóstico de CRM</a>
+    <a href="#">Fale conosco</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Atraia, venda, fidelize, gere recompra e se relacione</p>
+    <h1>Escolha o melhor plano para o seu negócio</h1>
+  </div>
+</section>
+
+<p class="preview-note">Preview estático — apenas a primeira dobra (cards). Botões não disparam ações.</p>
+
+<!-- GRID DE PLANOS -->
+<section class="plans-wrap">
+  <div class="plans">
+
+    <!-- 1. PRIME -->
+    <article class="card" data-segment="todos">
+      <div class="tarja">Para todos os negócios</div>
+      <div class="plano-box">
+        <img class="illustration" src="assets/Flowbiz_planos_prime-01.png" alt="Ilustração do plano Prime">
+        <h3 class="plano-name">Prime</h3>
+        <p class="plano-desc">Lorem <b>ipsum dolor</b> sit amet,<br>consectetur adipiscing elit</p>
+      </div>
+      <div class="checks">
+        <ul>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Campanhas de WhatsApp</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Fluxos de automações avançados por comportamento de compra e engajamento por WhatsApp e E-mail</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Módulo CRM com histórico de compras</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Integração nativa com Sankhya e Ploomes</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-top">Contratar agora</button>
+        <button type="button" class="btn btn-bottom">Mais sobre o <b>plano Prime</b><span class="chev">▾</span></button>
+      </div>
+    </article>
+
+    <!-- 2. FLOW -->
+    <article class="card" data-segment="ecom">
+      <div class="tarja">Para e-commerces</div>
+      <div class="plano-box">
+        <img class="illustration" src="assets/Flowbiz_planos_flow-02.png" alt="Ilustração do plano Flow">
+        <h3 class="plano-name">Flow</h3>
+        <p class="plano-desc">O poder completo da <b>automação e do CRM</b> para seu negócio fluir.</p>
+      </div>
+      <div class="checks">
+        <ul>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Campanhas de WhatsApp</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Fluxos de automações avançados por comportamento de compra e engajamento por WhatsApp e E-mail</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Módulo CRM com histórico de compras</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Dashboard de CRM e Dashboard de Receita Influenciada</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-top">Contratar agora</button>
+        <button type="button" class="btn btn-bottom">Mais sobre o <b>plano Flow</b><span class="chev">▾</span></button>
+      </div>
+    </article>
+
+    <!-- 3. SCALE -->
+    <article class="card" data-segment="ecom">
+      <div class="tarja">Para e-commerces</div>
+      <div class="plano-box">
+        <img class="illustration" src="assets/Flowbiz_planos_scale-03.png" alt="Ilustração do plano Scale">
+        <h3 class="plano-name">Scale</h3>
+        <p class="plano-desc">O necessário para escalar seu e-commerce com <b>dados e automação</b>.</p>
+      </div>
+      <div class="checks">
+        <ul>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Campanhas de WhatsApp</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Fluxos de automações básicos por WhatsApp e E-mail Marketing</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Envio em massa de WhatsApp com base em dados de pedidos</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Botão de WhatsApp e pop-up para captação de contatos</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-top">Contratar agora</button>
+        <button type="button" class="btn btn-bottom">Mais sobre o <b>plano Scale</b><span class="chev">▾</span></button>
+      </div>
+    </article>
+
+    <!-- 4. ESSENTIAL -->
+    <article class="card" data-segment="iniciantes">
+      <div class="tarja">Para iniciantes</div>
+      <div class="plano-box">
+        <img class="illustration" src="assets/Flowbiz_planos_essential-04.png" alt="Ilustração do plano Essential">
+        <h3 class="plano-name">Essential</h3>
+        <p class="plano-desc">O essencial da <b>automação de marketing</b> com foco em inbound.</p>
+      </div>
+      <div class="checks">
+        <ul>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Campanhas de WhatsApp</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Automação básica de boas-vindas e aniversário por E-mail Marketing</li>
+          <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>Landing pages totalmente personalizáveis</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-top">Contratar agora</button>
+        <button type="button" class="btn btn-bottom">Mais sobre o <b>plano Essential</b><span class="chev">▾</span></button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+</body>
+</html>
